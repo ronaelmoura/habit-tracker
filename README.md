@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# 🎮 Habit Quest
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Um rastreador de hábitos gamificado feito com React + TypeScript + Vite. Cada hábito concluído
+rende XP, sobe de nível e desbloqueia conquistas — tudo salvo localmente no navegador
+(`localStorage`), sem backend.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Adicione hábitos com nome e emoji personalizados
+- Marque hábitos como concluídos no dia e acompanhe sua sequência (streak) 🔥
+- Ganhe XP por conclusão e suba de nível
+- Desbloqueie conquistas conforme progride
+- Estado persistido no `localStorage` do navegador
 
-## React Compiler
+## Rodando localmente
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Abra o endereço exibido pelo Vite (geralmente `http://localhost:5173`).
+
+## Scripts disponíveis
+
+- `npm run dev` — inicia o servidor de desenvolvimento
+- `npm run build` — verifica os tipos e gera o build de produção
+- `npm run lint` — roda o Oxlint
+- `npm run preview` — pré-visualiza o build de produção
+
+## Stack
+
+- [React](https://react.dev/) 19
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [Oxlint](https://oxc.rs/) para lint
