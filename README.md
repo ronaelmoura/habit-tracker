@@ -1,32 +1,31 @@
-# React + TypeScript + Vite
+# Habit Quest
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Rastreador de hábitos gamificado: cada hábito marcado como feito no dia gera XP, sequências de dias consecutivos (streaks) são acompanhadas por hábito, e conquistas são desbloqueadas automaticamente conforme você progride.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Cadastro de hábitos com nome e emoji personalizados
+- Marcar/desmarcar um hábito como concluído no dia (ganha ou perde 10 XP)
+- Cálculo de sequência atual e sequência mais longa por hábito
+- 8 conquistas com critérios distintos: primeiro hábito completado, sequências de 3/7/30 dias, 5 hábitos cadastrados simultaneamente, e marcos de XP (100/500/1000)
+- Notificação ao desbloquear uma conquista nova
+- Todo o progresso persiste no `localStorage` do navegador — sem backend, sem conta
 
-## React Compiler
+## Como rodar localmente
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Requer Node.js 18+.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Acesse `http://localhost:5173`.
+
+## Stack
+
+React 19 + TypeScript + Vite. Sem dependências externas de UI ou estado — toda a lógica de XP, streak e conquistas (`src/achievements.ts`, `src/useHabits.ts`) é código puro, sem bibliotecas.
+
+## Limitações conhecidas
+
+Projeto pequeno e propositalmente sem backend: os dados não sincronizam entre dispositivos e são perdidos se o `localStorage` do navegador for limpo. Não há testes automatizados.
